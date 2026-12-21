@@ -1,0 +1,9 @@
+{
+  "name": "pks-nodered-simple",
+  "version": "1.0.0",
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.35.0",
+    "node-red-contrib-influxdb": "^0.7.0",
+    "node-red-contrib-kafkajs-no-crash": "^1.0.0"
+  }
+}

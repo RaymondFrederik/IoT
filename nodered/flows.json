@@ -1,0 +1,2190 @@
+[
+    {
+        "id": "d9df3ab234050335",
+        "type": "tab",
+        "label": "PKS IoT Simple — 6 Flows",
+        "disabled": false,
+        "info": "Arsitektur 6 Flow Node-RED sesuai 2.3 Contoh Arsitektur (MQTT 2.1.2 + Kafka 3.9.2 + InfluxDB v1 + Dashboard 2.0).",
+        "env": []
+    },
+    {
+        "id": "ca2246d5c983a703",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 1: simulator sensor (edge)",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "66bf62b48d265c26",
+            "34e88f6af548a64a",
+            "a4ffe6598e2dc0af"
+        ],
+        "x": 34,
+        "y": 39,
+        "w": 712,
+        "h": 82
+    },
+    {
+        "id": "a150111f784aa6d6",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 2: ingest MQTT ke Kafka",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "6be121ed52a2c6d0",
+            "9ec4c313a86b1926",
+            "3060800bff33a97a"
+        ],
+        "x": 54,
+        "y": 159,
+        "w": 682,
+        "h": 82
+    },
+    {
+        "id": "c29d280ac308ce6b",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 3: konsumsi Kafka ke InfluxDB",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "175c609743174f99",
+            "0638e0d37e9ab6bc",
+            "170b123f09c3654a",
+            "73232baf4be489f5",
+            "5bc328e6062de482"
+        ],
+        "x": 34,
+        "y": 279,
+        "w": 932,
+        "h": 122
+    },
+    {
+        "id": "98c441d582fdfd2e",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 4: alert dan kontrol otomatis",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "3384fbc38ec445e8",
+            "53f02f86711c5c85",
+            "2e1f8f5f7084c646",
+            "5b59873cf5350303",
+            "214a93eabe1723e4",
+            "c68f797969398036"
+        ],
+        "x": 54,
+        "y": 439,
+        "w": 802,
+        "h": 202
+    },
+    {
+        "id": "32a9b9382597283b",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 5: aktuator virtual",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "883ce8d40af76ce9",
+            "caeb65abdb92b154",
+            "270cc0e8b422715e",
+            "8e9d1a410ed837b8"
+        ],
+        "x": 44,
+        "y": 679,
+        "w": 762,
+        "h": 122
+    },
+    {
+        "id": "7fe008df6ef82c46",
+        "type": "group",
+        "z": "d9df3ab234050335",
+        "name": "Flow 6: dashboard dan kontrol manual",
+        "style": {
+            "stroke": "#b2b3bd",
+            "stroke-opacity": "1",
+            "fill": "#f8f9fa",
+            "fill-opacity": "0.5",
+            "label": true,
+            "label-position": "ne",
+            "color": "#555555"
+        },
+        "nodes": [
+            "8acf5da2ddc2c027",
+            "47946115d128225f",
+            "f8c5b416c58040c5",
+            "72e8afbb9aabdca9",
+            "3183af9456765516",
+            "8cfe141734491fb4",
+            "9916b17bf33c9b60",
+            "dcd1bb5bc7a1d463",
+            "7dfa52ca9edba848",
+            "1290f6a3172c2bca",
+            "5269068098b73bb0",
+            "1ebd39cce92475d1",
+            "3d2162d057db91c1",
+            "959589d9305b21c7",
+            "851fd0ea97969281",
+            "3b06bce070f45940",
+            "4f29269de1c4e103",
+            "67b25eb02df8bc28",
+            "468dff0f9d985f82",
+            "18565a8a4ba6b0e7",
+            "2655518b67887462",
+            "132c2d3f7bd58f84",
+            "07691ebdc1c9b290",
+            "593e64628cf99412",
+            "53e18b89229abb5a",
+            "8aae7eadc3d6cdfe",
+            "08962fb33bb89958",
+            "bfe605d3a3956689",
+            "6087f471b2784e6b",
+            "8046c366f286e17e",
+            "f1ca27202403660f",
+            "3a9ddb5b71172af7",
+            "6de25439830df801",
+            "9ef749d077304aa3"
+        ],
+        "x": 14,
+        "y": 839,
+        "w": 1082,
+        "h": 724.5
+    },
+    {
+        "id": "66bf62b48d265c26",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "ca2246d5c983a703",
+        "name": "Setiap 1 detik",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 80,
+        "wires": [
+            [
+                "34e88f6af548a64a"
+            ]
+        ]
+    },
+    {
+        "id": "34e88f6af548a64a",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "ca2246d5c983a703",
+        "name": "Generate sensor (6 aliran)",
+        "func": "const sim = flow.get('sim') || { tick: 0, t1: 127.0, p1: 2.74, t2: 125.5, p2: 2.70, w1: 1850, w2: 1620 };\nconst actuators = global.get('pks_actuators') || {\n    'steam-valve-01': { state: 'ON', setpoint: 55 },\n    'cooling-fan-01': { state: 'OFF', setpoint: 0 }\n};\nconst offlineDev = global.get('pks_offline_device') || null;\n\nconst noise = (amp) => (Math.random() * 2 - 1) * amp;\nconst round = (v, d = 2) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);\n\nsim.tick += 1;\nconst valve = Number(actuators['steam-valve-01'] ? actuators['steam-valve-01'].setpoint : 55);\nconst cooling = actuators['cooling-fan-01'] && actuators['cooling-fan-01'].state === 'ON';\n\nconst targetT1 = 100.0 + 0.50 * valve - (cooling ? 22.0 : 0.0);\nsim.t1 = sim.t1 + (targetT1 - sim.t1) * 0.25 + noise(0.15);\nconst targetP1 = Math.max(0.1, 2.0 + 0.027 * (sim.t1 - 100.0) + 0.002 * (valve - 55.0) - (cooling ? 0.35 : 0.0));\nsim.p1 = sim.p1 + (targetP1 - sim.p1) * 0.30 + noise(0.015);\n\nsim.t2 = 127.0 + 4.0 * Math.sin(sim.tick * 0.08) + noise(0.2);\nsim.p2 = 2.75 + 0.12 * Math.sin(sim.tick * 0.08) + noise(0.015);\nsim.w1 = 1850 + 400 * Math.sin(sim.tick * 0.10) + noise(25);\nsim.w2 = 1650 + 350 * Math.cos(sim.tick * 0.09) + noise(20);\nflow.set('sim', sim);\n\nconst nowMs = Date.now();\nconst nowIso = new Date(nowMs).toISOString();\n\nconst readings = [\n    { location: 'sterilizer', device_id: 'str-temp-01', sensor_type: 'temperature', value: round(sim.t1, 2), unit: 'C' },\n    { location: 'sterilizer', device_id: 'str-temp-02', sensor_type: 'temperature', value: round(sim.t2, 2), unit: 'C' },\n    { location: 'sterilizer', device_id: 'str-pres-01', sensor_type: 'pressure',    value: round(sim.p1, 3), unit: 'bar' },\n    { location: 'sterilizer', device_id: 'str-pres-02', sensor_type: 'pressure',    value: round(sim.p2, 3), unit: 'bar' },\n    { location: 'conveyor',   device_id: 'cnv-load-01', sensor_type: 'weight_tbs',  value: round(sim.w1, 1), unit: 'kg' },\n    { location: 'conveyor',   device_id: 'cnv-load-02', sensor_type: 'weight_tbs',  value: round(sim.w2, 1), unit: 'kg' }\n];\n\nconst msgs = readings\n    .filter((r) => r.device_id !== offlineDev)\n    .map((r, idx) => ({\n        topic: `pks/${r.location}/${r.device_id}/${r.sensor_type}`,\n        qos: 1,\n        retain: false,\n        payload: { ...r, ts_ms: nowMs + idx, timestamp: nowIso }\n    }));\n\nreturn [msgs];",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 80,
+        "wires": [
+            [
+                "a4ffe6598e2dc0af"
+            ]
+        ]
+    },
+    {
+        "id": "a4ffe6598e2dc0af",
+        "type": "mqtt out",
+        "z": "d9df3ab234050335",
+        "g": "ca2246d5c983a703",
+        "name": "topik pks/# (QoS 1)",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cfg-mqtt-pks",
+        "x": 630,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "6be121ed52a2c6d0",
+        "type": "mqtt in",
+        "z": "d9df3ab234050335",
+        "g": "a150111f784aa6d6",
+        "name": "pks/+/+/+",
+        "topic": "pks/+/+/+",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "cfg-mqtt-pks",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "9ec4c313a86b1926"
+            ]
+        ]
+    },
+    {
+        "id": "9ec4c313a86b1926",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "a150111f784aa6d6",
+        "name": "Validasi + key",
+        "func": "const parts = (msg.topic || '').split('/');\nif (parts.length !== 4 || !['sterilizer', 'conveyor'].includes(parts[1])) return null;\nconst d = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;\nif (!d || !d.device_id || typeof d.value !== 'number' || !d.unit || !d.timestamp) return null;\n\nmsg.topic = 'sensor-raw';\nmsg.key = String(d.device_id);\nmsg.payload = d;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 200,
+        "wires": [
+            [
+                "3060800bff33a97a"
+            ]
+        ]
+    },
+    {
+        "id": "3060800bff33a97a",
+        "type": "kafkajs-nc-producer",
+        "z": "d9df3ab234050335",
+        "g": "a150111f784aa6d6",
+        "name": "topic sensor-raw",
+        "broker": "643d17f7014d4bb8",
+        "topic": "sensor-raw",
+        "x": 620,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "175c609743174f99",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "c29d280ac308ce6b",
+        "name": "⏹ Stop Consumer (Uji F2)",
+        "props": [
+            {
+                "p": "action",
+                "v": "stop",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 190,
+        "y": 320,
+        "wires": [
+            [
+                "170b123f09c3654a"
+            ]
+        ]
+    },
+    {
+        "id": "0638e0d37e9ab6bc",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "c29d280ac308ce6b",
+        "name": "▶ Start Consumer (Uji F2)",
+        "props": [
+            {
+                "p": "action",
+                "v": "start",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 190,
+        "y": 360,
+        "wires": [
+            [
+                "170b123f09c3654a"
+            ]
+        ]
+    },
+    {
+        "id": "170b123f09c3654a",
+        "type": "kafkajs-nc-consumer",
+        "z": "d9df3ab234050335",
+        "g": "c29d280ac308ce6b",
+        "name": "group iot-sink",
+        "broker": "643d17f7014d4bb8",
+        "topics": "sensor-raw",
+        "topicIsRegex": false,
+        "groupId": "iot-sink",
+        "fromBeginning": true,
+        "autoStart": true,
+        "payloadFormat": "json",
+        "keyFormat": "string",
+        "headersFormat": "string",
+        "commitMode": "auto",
+        "autoCommitInterval": 5000,
+        "x": 430,
+        "y": 340,
+        "wires": [
+            [
+                "73232baf4be489f5"
+            ]
+        ]
+    },
+    {
+        "id": "73232baf4be489f5",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "c29d280ac308ce6b",
+        "name": "Bentuk point",
+        "func": "const d = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;\nif (!d || !d.device_id || typeof d.value !== 'number') return null;\n\nconst tsMs = Number(d.ts_ms || Date.parse(d.timestamp) || Date.now());\nconst pointMsg = {\n    payload: [\n        { value: Number(d.value), time: tsMs },\n        {\n            location: String(d.location || 'sterilizer'),\n            device_id: String(d.device_id),\n            sensor_type: String(d.sensor_type || 'unknown'),\n            unit: String(d.unit || '')\n        }\n    ]\n};\nconst ruleMsg = { payload: d };\nreturn [pointMsg, ruleMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 340,
+        "wires": [
+            [
+                "5bc328e6062de482"
+            ],
+            [
+                "3384fbc38ec445e8"
+            ]
+        ]
+    },
+    {
+        "id": "5bc328e6062de482",
+        "type": "influxdb out",
+        "z": "d9df3ab234050335",
+        "g": "c29d280ac308ce6b",
+        "influxdb": "cfg-influx-pks",
+        "name": "pks_iot (rp_raw_7d)",
+        "measurement": "telemetry",
+        "precision": "ms",
+        "retentionPolicy": "rp_raw_7d",
+        "database": "pks_iot",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "",
+        "bucket": "",
+        "x": 850,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "3384fbc38ec445e8",
+        "type": "switch",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "name": "Cek threshold",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "jsonata_exp",
+                "v": "payload.sensor_type = 'temperature' and (payload.value > 135 or payload.value < 120)",
+                "vt": "jsonata"
+            },
+            {
+                "t": "jsonata_exp",
+                "v": "payload.sensor_type = 'pressure' and (payload.value > 3.0 or payload.value < 2.5)",
+                "vt": "jsonata"
+            },
+            {
+                "t": "jsonata_exp",
+                "v": "payload.sensor_type = 'weight_tbs' and (payload.value > 2800 or payload.value < 800)",
+                "vt": "jsonata"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 4,
+        "x": 160,
+        "y": 540,
+        "wires": [
+            [
+                "53f02f86711c5c85"
+            ],
+            [
+                "53f02f86711c5c85"
+            ],
+            [
+                "53f02f86711c5c85"
+            ],
+            [
+                "53f02f86711c5c85"
+            ]
+        ]
+    },
+    {
+        "id": "53f02f86711c5c85",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "name": "Alert + perintah",
+        "func": "const d = msg.payload;\nif (!d || !d.device_id || typeof d.value !== 'number') return null;\n\nconst RULES = {\n    temperature: { id: 'R1_TEMP', hiTrip: 135.0, hiReset: 132.0, loTrip: 120.0, loReset: 122.0 },\n    pressure:    { id: 'R2_PRES', hiTrip: 3.00,  hiReset: 2.92,  loTrip: 2.50,  loReset: 2.58  },\n    weight_tbs:  { id: 'R3_LOAD', hiTrip: 2800,  hiReset: 2650,  loTrip: 800,   loReset: 900   }\n};\nconst rule = RULES[d.sensor_type];\nif (!rule) return null;\n\nconst states = flow.get('alert_states') || {};\nconst prev = states[d.device_id] || 'NORMAL';\nlet next = prev;\nlet threshold = 0;\nlet severity = 'INFO';\nlet text = '';\n\nif (prev === 'NORMAL') {\n    if (d.value > rule.hiTrip) {\n        next = 'HIGH'; threshold = rule.hiTrip; severity = 'CRITICAL';\n        text = `${d.device_id} > ${rule.hiTrip}${d.unit} (${d.value}${d.unit})`;\n    } else if (d.value < rule.loTrip) {\n        next = 'LOW'; threshold = rule.loTrip; severity = 'WARNING';\n        text = `${d.device_id} < ${rule.loTrip}${d.unit} (${d.value}${d.unit})`;\n    }\n} else if (prev === 'HIGH' && d.value < rule.hiReset) {\n    next = 'NORMAL'; threshold = rule.hiReset; severity = 'INFO';\n    text = `${d.device_id} PULIH < ${rule.hiReset}${d.unit} (${d.value}${d.unit})`;\n} else if (prev === 'LOW' && d.value > rule.loReset) {\n    next = 'NORMAL'; threshold = rule.loReset; severity = 'INFO';\n    text = `${d.device_id} PULIH > ${rule.loReset}${d.unit} (${d.value}${d.unit})`;\n}\n\nif (next === prev) return null;\nstates[d.device_id] = next;\nflow.set('alert_states', states);\n\nconst nowIso = new Date().toISOString();\nconst alertState = next === 'NORMAL' ? 'CLEARED' : 'ACTIVE';\n\nconst influxMsg = {\n    payload: [\n        { value: d.value, threshold, state: alertState, message: text },\n        { location: d.location, device_id: d.device_id, sensor_type: d.sensor_type, severity, rule_id: rule.id }\n    ]\n};\n\nconst recent = flow.get('recent_alerts') || [];\nrecent.unshift({ time: nowIso.slice(11, 19) + 'Z', device_id: d.device_id, severity, value: `${d.value} ${d.unit}`, state: alertState });\nif (recent.length > 15) recent.pop();\nflow.set('recent_alerts', recent);\nconst tableMsg = { payload: recent };\nconst notifMsg = severity === 'CRITICAL' ? { payload: `🚨 ${text}` } : null;\n\nconst mode = global.get('pks_control_mode') || 'AUTO';\nconst cmds = [];\nif (mode === 'AUTO' && (d.device_id === 'str-temp-01' || d.device_id === 'str-pres-01')) {\n    if (next === 'HIGH') {\n        cmds.push({ topic: 'pks/cmd/steam-valve-01', payload: { actuator_id: 'steam-valve-01', state: 'OFF', setpoint: 0, mode: 'AUTO', source: 'RULE_F5', reason: text, timestamp: nowIso } });\n        cmds.push({ topic: 'pks/cmd/cooling-fan-01', payload: { actuator_id: 'cooling-fan-01', state: 'ON',  setpoint: 1, mode: 'AUTO', source: 'RULE_F5', reason: text, timestamp: nowIso } });\n    } else if (next === 'NORMAL') {\n        cmds.push({ topic: 'pks/cmd/steam-valve-01', payload: { actuator_id: 'steam-valve-01', state: 'ON',  setpoint: 55, mode: 'AUTO', source: 'RULE_F5', reason: text, timestamp: nowIso } });\n        cmds.push({ topic: 'pks/cmd/cooling-fan-01', payload: { actuator_id: 'cooling-fan-01', state: 'OFF', setpoint: 0,  mode: 'AUTO', source: 'RULE_F5', reason: text, timestamp: nowIso } });\n    }\n}\n\nreturn [cmds.length ? cmds : null, influxMsg, tableMsg, notifMsg];",
+        "outputs": 4,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 540,
+        "wires": [
+            [
+                "2e1f8f5f7084c646"
+            ],
+            [
+                "5b59873cf5350303"
+            ],
+            [
+                "214a93eabe1723e4"
+            ],
+            [
+                "c68f797969398036"
+            ]
+        ]
+    },
+    {
+        "id": "2e1f8f5f7084c646",
+        "type": "mqtt out",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "name": "pks/cmd/# (QoS 2)",
+        "topic": "",
+        "qos": "2",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cfg-mqtt-pks",
+        "x": 670,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "5b59873cf5350303",
+        "type": "influxdb out",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "influxdb": "cfg-influx-pks",
+        "name": "Simpan alerts (rp_events_30d)",
+        "measurement": "alerts",
+        "precision": "ms",
+        "retentionPolicy": "rp_events_30d",
+        "database": "pks_iot",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "",
+        "bucket": "",
+        "x": 700,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "214a93eabe1723e4",
+        "type": "ui-table",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "group": "c5ae0aa7b36d1008",
+        "name": "Daftar Alert Terbaru",
+        "label": "Daftar Alert Terbaru (F5)",
+        "order": 2,
+        "width": "6",
+        "height": "5",
+        "maxrows": "6",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Waktu",
+                "key": "time",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Perangkat",
+                "key": "device_id",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Severity",
+                "key": "severity",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Nilai",
+                "key": "value",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "end"
+            },
+            {
+                "title": "Status",
+                "key": "state",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "",
+        "mobileBreakpointType": "none",
+        "action": "replace",
+        "x": 670,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c68f797969398036",
+        "type": "ui-notification",
+        "z": "d9df3ab234050335",
+        "g": "98c441d582fdfd2e",
+        "ui": "639694b54f092a6d",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#d93025",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Tutup",
+        "raw": false,
+        "className": "",
+        "name": "Toast Alert CRITICAL",
+        "x": 670,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "883ce8d40af76ce9",
+        "type": "mqtt in",
+        "z": "d9df3ab234050335",
+        "g": "32a9b9382597283b",
+        "name": "pks/cmd/# (QoS 2)",
+        "topic": "pks/cmd/#",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "cfg-mqtt-pks",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 740,
+        "wires": [
+            [
+                "caeb65abdb92b154"
+            ]
+        ]
+    },
+    {
+        "id": "caeb65abdb92b154",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "32a9b9382597283b",
+        "name": "Ubah status",
+        "func": "const cmd = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;\nconst parts = (msg.topic || '').split('/');\nconst actId = (cmd && cmd.actuator_id) || parts[2];\nif (!actId || !['steam-valve-01', 'cooling-fan-01'].includes(actId)) return null;\n\nconst actuators = global.get('pks_actuators') || {\n    'steam-valve-01': { state: 'ON', setpoint: 55 },\n    'cooling-fan-01': { state: 'OFF', setpoint: 0 }\n};\n\nlet nextState = 'OFF';\nlet nextSetpoint = 0;\nif (actId === 'steam-valve-01') {\n    if (typeof cmd.setpoint === 'number') {\n        nextSetpoint = Math.max(0, Math.min(100, cmd.setpoint));\n        nextState = nextSetpoint > 0 ? 'ON' : 'OFF';\n    } else {\n        nextState = cmd.state === 'ON' ? 'ON' : 'OFF';\n        nextSetpoint = nextState === 'ON' ? 55 : 0;\n    }\n} else {\n    nextState = cmd.state === 'ON' ? 'ON' : 'OFF';\n    nextSetpoint = nextState === 'ON' ? 1 : 0;\n}\n\nconst nowIso = new Date().toISOString();\nconst updated = {\n    actuator_id: actId,\n    state: nextState,\n    setpoint: nextSetpoint,\n    mode: cmd.mode || 'AUTO',\n    source: cmd.source || 'MQTT',\n    reason: cmd.reason || '',\n    timestamp: nowIso\n};\nactuators[actId] = updated;\nglobal.set('pks_actuators', actuators);\n\nconst statusMsg = {\n    topic: `pks/status/${actId}`,\n    qos: 1,\n    retain: true,\n    payload: updated\n};\nconst logMsg = {\n    payload: [\n        { setpoint: Number(nextSetpoint), state: nextState, reason: String(updated.reason) },\n        { actuator_id: actId, mode: String(updated.mode), source: String(updated.source) }\n    ]\n};\nreturn [statusMsg, logMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 740,
+        "wires": [
+            [
+                "270cc0e8b422715e"
+            ],
+            [
+                "8e9d1a410ed837b8"
+            ]
+        ]
+    },
+    {
+        "id": "270cc0e8b422715e",
+        "type": "mqtt out",
+        "z": "d9df3ab234050335",
+        "g": "32a9b9382597283b",
+        "name": "pks/status/# (retain)",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cfg-mqtt-pks",
+        "x": 670,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "8e9d1a410ed837b8",
+        "type": "influxdb out",
+        "z": "d9df3ab234050335",
+        "g": "32a9b9382597283b",
+        "influxdb": "cfg-influx-pks",
+        "name": "Log actuator_events",
+        "measurement": "actuator_events",
+        "precision": "ms",
+        "retentionPolicy": "rp_events_30d",
+        "database": "pks_iot",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "",
+        "bucket": "",
+        "x": 680,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "8acf5da2ddc2c027",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Query 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 980,
+        "wires": [
+            [
+                "47946115d128225f"
+            ]
+        ]
+    },
+    {
+        "id": "47946115d128225f",
+        "type": "influxdb in",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "influxdb": "cfg-influx-pks",
+        "name": "InfluxQL raw 2m",
+        "query": "SELECT \"device_id\", \"sensor_type\", \"value\" FROM \"pks_iot\".\"rp_raw_7d\".\"telemetry\" WHERE time > now() - 2m ORDER BY time ASC",
+        "rawOutput": false,
+        "precision": "ms",
+        "retentionPolicy": "rp_raw_7d",
+        "x": 340,
+        "y": 980,
+        "wires": [
+            [
+                "f8c5b416c58040c5"
+            ]
+        ]
+    },
+    {
+        "id": "f8c5b416c58040c5",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Format Tren, Gauge & Status",
+        "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nconst tempPts = [];\nconst presPts = [];\nconst loadPts = [];\nconst latest = {};\n\nfor (const r of rows) {\n    if (r.value === null || r.value === undefined) continue;\n    const ts = new Date(r.time).getTime();\n    const pt = { x: ts, y: Number(r.value), series: r.device_id };\n    if (r.sensor_type === 'temperature') tempPts.push(pt);\n    else if (r.sensor_type === 'pressure') presPts.push(pt);\n    else if (r.sensor_type === 'weight_tbs') loadPts.push(pt);\n    latest[r.device_id] = { value: Number(r.value), ts, timeStr: new Date(ts).toISOString().slice(11, 19) + 'Z' };\n}\n\nconst expected = [\n    ['str-temp-01', 'sterilizer', 'C'],\n    ['str-temp-02', 'sterilizer', 'C'],\n    ['str-pres-01', 'sterilizer', 'bar'],\n    ['str-pres-02', 'sterilizer', 'bar'],\n    ['cnv-load-01', 'conveyor',   'kg'],\n    ['cnv-load-02', 'conveyor',   'kg']\n];\nconst now = Date.now();\nconst healthRows = expected.map(([id, loc, unit]) => {\n    const rec = latest[id];\n    const online = rec && (now - rec.ts) <= 6000;\n    return {\n        device_id: id,\n        location: loc,\n        status: online ? '🟢 ONLINE' : '🔴 OFFLINE',\n        last_value: rec ? `${rec.value} ${unit}` : '-',\n        last_seen: rec ? rec.timeStr : '-'\n    };\n});\n\nconst g = (id) => (latest[id] ? { payload: latest[id].value } : null);\nreturn [\n    { payload: tempPts },\n    { payload: presPts },\n    { payload: loadPts },\n    g('str-temp-01'),\n    g('str-temp-02'),\n    g('str-pres-01'),\n    g('str-pres-02'),\n    g('cnv-load-01'),\n    g('cnv-load-02'),\n    { payload: healthRows }\n];",
+        "outputs": 10,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 980,
+        "wires": [
+            [
+                "72e8afbb9aabdca9"
+            ],
+            [
+                "3183af9456765516"
+            ],
+            [
+                "8cfe141734491fb4"
+            ],
+            [
+                "9916b17bf33c9b60"
+            ],
+            [
+                "dcd1bb5bc7a1d463"
+            ],
+            [
+                "7dfa52ca9edba848"
+            ],
+            [
+                "1290f6a3172c2bca"
+            ],
+            [
+                "5269068098b73bb0"
+            ],
+            [
+                "1ebd39cce92475d1"
+            ],
+            [
+                "3d2162d057db91c1"
+            ]
+        ]
+    },
+    {
+        "id": "72e8afbb9aabdca9",
+        "type": "ui-chart",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "f8bc4d9152e8352c",
+        "name": "Chart Suhu",
+        "label": "Suhu Sterilizer (°C — Normal 120–135)",
+        "order": 1,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Waktu",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "{HH}:{mm}:{ss}",
+        "xAxisFormatType": "custom",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "110",
+        "ymax": "145",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1a73e8",
+            "#fa903e"
+        ],
+        "textColor": [
+            "#575b5f"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e0e0e0"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 920,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3183af9456765516",
+        "type": "ui-chart",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "f8bc4d9152e8352c",
+        "name": "Chart Tekanan",
+        "label": "Tekanan Sterilizer (bar — Normal 2.5–3.0)",
+        "order": 2,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Waktu",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "{HH}:{mm}:{ss}",
+        "xAxisFormatType": "custom",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "bar",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "2.0",
+        "ymax": "3.4",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#12b5cb",
+            "#9334e6"
+        ],
+        "textColor": [
+            "#575b5f"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e0e0e0"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 930,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8cfe141734491fb4",
+        "type": "ui-chart",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "f8bc4d9152e8352c",
+        "name": "Chart Berat TBS",
+        "label": "Berat TBS Conveyor (kg — Normal 800–3000)",
+        "order": 3,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Waktu",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "{HH}:{mm}:{ss}",
+        "xAxisFormatType": "custom",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "kg",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "500",
+        "ymax": "3200",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": true,
+        "removeOlder": 5,
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#34a853",
+            "#1a73e8"
+        ],
+        "textColor": [
+            "#575b5f"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e0e0e0"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 930,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9916b17bf33c9b60",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge str-temp-01",
+        "group": "5f542a49537cd0ab",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Suhu Str-01",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "100",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "120",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "135",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "100",
+        "max": "150",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dcd1bb5bc7a1d463",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge str-temp-02",
+        "group": "5f542a49537cd0ab",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Suhu Str-02",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "100",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "120",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "135",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "100",
+        "max": "150",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7dfa52ca9edba848",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge str-pres-01",
+        "group": "5f542a49537cd0ab",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Tekanan Str-01",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "bar",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "1.5",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2.5",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "3.0",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "1.5",
+        "max": "3.5",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1080,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1290f6a3172c2bca",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge str-pres-02",
+        "group": "5f542a49537cd0ab",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Tekanan Str-02",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "bar",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "1.5",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2.5",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "3.0",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "1.5",
+        "max": "3.5",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5269068098b73bb0",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge cnv-load-01",
+        "group": "5f542a49537cd0ab",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Berat TBS Cnv-01",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "kg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "800",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2800",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "3500",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1ebd39cce92475d1",
+        "type": "ui-gauge",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Gauge cnv-load-02",
+        "group": "5f542a49537cd0ab",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Berat TBS Cnv-02",
+        "alwaysShowTitle": true,
+        "floatingTitlePosition": "top-left",
+        "units": "kg",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#fa903e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "800",
+                "color": "#34a853",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2800",
+                "color": "#d93025",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "3500",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 1200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3d2162d057db91c1",
+        "type": "ui-table",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "c5ae0aa7b36d1008",
+        "name": "Status Perangkat",
+        "label": "Status Perangkat (ONLINE/OFFLINE)",
+        "order": 1,
+        "width": "6",
+        "height": "5",
+        "maxrows": "8",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Device ID",
+                "key": "device_id",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Lokasi",
+                "key": "location",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Status",
+                "key": "status",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Nilai",
+                "key": "last_value",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "end"
+            },
+            {
+                "title": "Update",
+                "key": "last_seen",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "end"
+            }
+        ],
+        "mobileBreakpoint": "",
+        "mobileBreakpointType": "none",
+        "action": "replace",
+        "x": 940,
+        "y": 1240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "959589d9305b21c7",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Query CQ 1m (30s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "4",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 1120,
+        "wires": [
+            [
+                "851fd0ea97969281"
+            ]
+        ]
+    },
+    {
+        "id": "851fd0ea97969281",
+        "type": "influxdb in",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "influxdb": "cfg-influx-pks",
+        "name": "InfluxQL CQ 1m",
+        "query": "SELECT \"device_id\", \"mean_value\" FROM \"pks_iot\".\"rp_downsample_90d\".\"telemetry_1m\" WHERE time > now() - 1h AND \"sensor_type\" = 'temperature' ORDER BY time ASC",
+        "rawOutput": false,
+        "precision": "ms",
+        "retentionPolicy": "rp_downsample_90d",
+        "x": 380,
+        "y": 1120,
+        "wires": [
+            [
+                "3b06bce070f45940"
+            ]
+        ]
+    },
+    {
+        "id": "3b06bce070f45940",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Format CQ 1m",
+        "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nmsg.payload = rows\n    .filter((r) => r.mean_value !== null && r.mean_value !== undefined)\n    .map((r) => ({ x: new Date(r.time).getTime(), y: Math.round(Number(r.mean_value) * 100) / 100, series: r.device_id }));\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 1120,
+        "wires": [
+            [
+                "4f29269de1c4e103"
+            ]
+        ]
+    },
+    {
+        "id": "4f29269de1c4e103",
+        "type": "ui-chart",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "f8bc4d9152e8352c",
+        "name": "Chart CQ 1-Menit",
+        "label": "Rata-Rata Suhu 1-Menit (InfluxDB v1 CQ — rp_downsample_90d)",
+        "order": 4,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Waktu (1m)",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "{HH}:{mm}",
+        "xAxisFormatType": "custom",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Mean °C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "115",
+        "ymax": "140",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "4",
+        "showLegend": true,
+        "removeOlder": 2,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1a73e8",
+            "#fa903e"
+        ],
+        "textColor": [
+            "#575b5f"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e0e0e0"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 770,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "67b25eb02df8bc28",
+        "type": "inject",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Init AUTO",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "x": 140,
+        "y": 1240,
+        "wires": [
+            [
+                "468dff0f9d985f82",
+                "18565a8a4ba6b0e7"
+            ]
+        ]
+    },
+    {
+        "id": "468dff0f9d985f82",
+        "type": "ui-switch",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Mode AUTO/MANUAL",
+        "label": "Mode Kontrol Otomatis (ON = AUTO, OFF = MANUAL)",
+        "group": "cb615e69de8976d3",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "mode",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "clickableArea": "switch",
+        "onvalue": "AUTO",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "#1a73e8",
+        "offvalue": "MANUAL",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "#fa903e",
+        "x": 350,
+        "y": 1240,
+        "wires": [
+            [
+                "18565a8a4ba6b0e7"
+            ]
+        ]
+    },
+    {
+        "id": "18565a8a4ba6b0e7",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Set Mode",
+        "func": "const mode = msg.payload === 'MANUAL' ? 'MANUAL' : 'AUTO';\nglobal.set('pks_control_mode', mode);\nreturn [\n    { payload: mode === 'AUTO' ? '🤖 OTOMATIS (Reaksi Flow 4 Aktif)' : '🖐️ MANUAL (Kendali Operator Aktif)' },\n    { enabled: mode === 'MANUAL' }\n];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1240,
+        "wires": [
+            [
+                "2655518b67887462"
+            ],
+            [
+                "132c2d3f7bd58f84",
+                "07691ebdc1c9b290",
+                "593e64628cf99412"
+            ]
+        ]
+    },
+    {
+        "id": "2655518b67887462",
+        "type": "ui-text",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Mode Aktif",
+        "label": "Status Mode:",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#111111",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 750,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "132c2d3f7bd58f84",
+        "type": "ui-switch",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Katup Uap Manual",
+        "label": "Katup Uap Sterilizer 01 (ON/OFF Manual)",
+        "group": "cb615e69de8976d3",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": true,
+        "topic": "steam-valve-01",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "clickableArea": "switch",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "#1a73e8",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "x": 170,
+        "y": 1320,
+        "wires": [
+            [
+                "53e18b89229abb5a"
+            ]
+        ]
+    },
+    {
+        "id": "07691ebdc1c9b290",
+        "type": "ui-slider",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "name": "Setpoint Katup %",
+        "label": "Setpoint Bukaan Katup Uap (%)",
+        "tooltip": "Aktif saat Mode MANUAL",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "steam-valve-01-sp",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "#1a73e8",
+        "colorTrack": "",
+        "colorThumb": "",
+        "x": 170,
+        "y": 1360,
+        "wires": [
+            [
+                "53e18b89229abb5a"
+            ]
+        ]
+    },
+    {
+        "id": "593e64628cf99412",
+        "type": "ui-switch",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Kipas Pendingin Manual",
+        "label": "Kipas Pendingin Sterilizer 01 (ON/OFF Manual)",
+        "group": "cb615e69de8976d3",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": true,
+        "topic": "cooling-fan-01",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "clickableArea": "switch",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "#12b5cb",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "x": 190,
+        "y": 1400,
+        "wires": [
+            [
+                "53e18b89229abb5a"
+            ]
+        ]
+    },
+    {
+        "id": "53e18b89229abb5a",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Format Perintah Manual",
+        "func": "if ((global.get('pks_control_mode') || 'AUTO') !== 'MANUAL') return null;\nconst nowIso = new Date().toISOString();\nlet actId = msg.topic;\nlet payload;\n\nif (actId === 'steam-valve-01-sp') {\n    actId = 'steam-valve-01';\n    const sp = Number(msg.payload);\n    payload = { actuator_id: actId, state: sp > 0 ? 'ON' : 'OFF', setpoint: sp, mode: 'MANUAL', source: 'OPERATOR', reason: 'Manual setpoint slider', timestamp: nowIso };\n} else if (actId === 'steam-valve-01') {\n    const on = msg.payload === 'ON';\n    payload = { actuator_id: actId, state: on ? 'ON' : 'OFF', setpoint: on ? 55 : 0, mode: 'MANUAL', source: 'OPERATOR', reason: 'Manual switch', timestamp: nowIso };\n} else {\n    const on = msg.payload === 'ON';\n    payload = { actuator_id: actId, state: on ? 'ON' : 'OFF', setpoint: on ? 1 : 0, mode: 'MANUAL', source: 'OPERATOR', reason: 'Manual switch', timestamp: nowIso };\n}\nreturn { topic: `pks/cmd/${actId}`, payload };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 1360,
+        "wires": [
+            [
+                "8aae7eadc3d6cdfe"
+            ]
+        ]
+    },
+    {
+        "id": "8aae7eadc3d6cdfe",
+        "type": "mqtt out",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "pks/cmd/# (QoS 2)",
+        "topic": "",
+        "qos": "2",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cfg-mqtt-pks",
+        "x": 720,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "08962fb33bb89958",
+        "type": "mqtt in",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "pks/status/#",
+        "topic": "pks/status/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "cfg-mqtt-pks",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 1500,
+        "wires": [
+            [
+                "bfe605d3a3956689"
+            ]
+        ]
+    },
+    {
+        "id": "bfe605d3a3956689",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Tampil Status Aktuator",
+        "func": "const s = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;\nif (!s || !s.actuator_id) return null;\nconst out = [null, null, null, null, null];\nif (s.actuator_id === 'steam-valve-01') {\n    out[0] = { payload: `${s.state} (${s.setpoint}%) — [${s.mode}/${s.source}]` };\n    out[2] = { payload: s.state };\n    out[3] = { payload: s.setpoint };\n} else if (s.actuator_id === 'cooling-fan-01') {\n    out[1] = { payload: `${s.state} — [${s.mode}/${s.source}]` };\n    out[4] = { payload: s.state };\n}\nreturn out;",
+        "outputs": 5,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 1500,
+        "wires": [
+            [
+                "6087f471b2784e6b"
+            ],
+            [
+                "8046c366f286e17e"
+            ],
+            [
+                "132c2d3f7bd58f84"
+            ],
+            [
+                "07691ebdc1c9b290"
+            ],
+            [
+                "593e64628cf99412"
+            ]
+        ]
+    },
+    {
+        "id": "6087f471b2784e6b",
+        "type": "ui-text",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "name": "Status Katup Uap",
+        "label": "Status Aktual Katup Uap:",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#111111",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 690,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "8046c366f286e17e",
+        "type": "ui-text",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "name": "Status Kipas Pendingin",
+        "label": "Status Aktual Kipas Pendingin:",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#111111",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 700,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "f1ca27202403660f",
+        "type": "ui-button",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "name": "Btn Overheat",
+        "label": "🔥 Demo Overheat Sterilizer 01 (>135°C)",
+        "order": 8,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Membuka katup uap ke 95% untuk menguji F5 & F6 AUTO",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "overheat",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "#d93025",
+        "textColor": "#ffffff",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 960,
+        "y": 1340,
+        "wires": [
+            [
+                "9ef749d077304aa3"
+            ]
+        ]
+    },
+    {
+        "id": "3a9ddb5b71172af7",
+        "type": "ui-button",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "name": "Btn Toggle Offline",
+        "label": "📡 Toggle str-temp-02 OFFLINE/ONLINE",
+        "order": 9,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Menguji deteksi OFFLINE pada tabel status F4",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "offline",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "#575b5f",
+        "textColor": "#ffffff",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 980,
+        "y": 1380,
+        "wires": [
+            [
+                "9ef749d077304aa3"
+            ]
+        ]
+    },
+    {
+        "id": "6de25439830df801",
+        "type": "ui-button",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "group": "cb615e69de8976d3",
+        "name": "Btn Reset",
+        "label": "✅ Reset Normal",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "Mengembalikan sensor dan aktuator ke kondisi normal",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "#34a853",
+        "textColor": "#ffffff",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 960,
+        "y": 1420,
+        "wires": [
+            [
+                "9ef749d077304aa3"
+            ]
+        ]
+    },
+    {
+        "id": "9ef749d077304aa3",
+        "type": "function",
+        "z": "d9df3ab234050335",
+        "g": "7fe008df6ef82c46",
+        "name": "Trigger Demo Fault",
+        "func": "const act = msg.payload;\nconst nowIso = new Date().toISOString();\nif (act === 'overheat') {\n    return [[\n        { topic: 'pks/cmd/steam-valve-01', payload: { actuator_id: 'steam-valve-01', state: 'ON',  setpoint: 95, mode: 'DEMO', source: 'FAULT_INJ', reason: 'Demo overheat', timestamp: nowIso } },\n        { topic: 'pks/cmd/cooling-fan-01', payload: { actuator_id: 'cooling-fan-01', state: 'OFF', setpoint: 0,  mode: 'DEMO', source: 'FAULT_INJ', reason: 'Demo overheat', timestamp: nowIso } }\n    ]];\n} else if (act === 'offline') {\n    const cur = global.get('pks_offline_device');\n    global.set('pks_offline_device', cur ? null : 'str-temp-02');\n    return null;\n} else if (act === 'reset') {\n    global.set('pks_offline_device', null);\n    return [[\n        { topic: 'pks/cmd/steam-valve-01', payload: { actuator_id: 'steam-valve-01', state: 'ON',  setpoint: 55, mode: 'DEMO', source: 'RESET', reason: 'Reset nominal', timestamp: nowIso } },\n        { topic: 'pks/cmd/cooling-fan-01', payload: { actuator_id: 'cooling-fan-01', state: 'OFF', setpoint: 0,  mode: 'DEMO', source: 'RESET', reason: 'Reset nominal', timestamp: nowIso } }\n    ]];\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 1500,
+        "wires": [
+            [
+                "8aae7eadc3d6cdfe"
+            ]
+        ]
+    },
+    {
+        "id": "cfg-mqtt-pks",
+        "type": "mqtt-broker",
+        "name": "Mosquitto 2.1.2 Local",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "nodered-pks-scada",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": ""
+    },
+    {
+        "id": "643d17f7014d4bb8",
+        "type": "kafkajs-nc-broker",
+        "name": "Kafka 3.9.2 Local",
+        "brokers": "127.0.0.1:9092"
+    },
+    {
+        "id": "cfg-influx-pks",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": "8086",
+        "protocol": "http",
+        "database": "pks_iot",
+        "name": "InfluxDB v1 PKS",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://127.0.0.1:8086",
+        "timeout": "10",
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "c5ae0aa7b36d1008",
+        "type": "ui-group",
+        "name": "Status Perangkat & Daftar Alert Terbaru (F4/F5)",
+        "page": "852c84244007d34b",
+        "width": "6",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "639694b54f092a6d",
+        "type": "ui-base",
+        "name": "IoT Monitoring",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "f8bc4d9152e8352c",
+        "type": "ui-group",
+        "name": "Grafik Tren Sensor (InfluxDB v1) & Downsampling 1-Menit (F3/F4)",
+        "page": "852c84244007d34b",
+        "width": "12",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "5f542a49537cd0ab",
+        "type": "ui-group",
+        "name": "Indikator Sensor Terkini (6 Unit — F4)",
+        "page": "852c84244007d34b",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "cb615e69de8976d3",
+        "type": "ui-group",
+        "name": "Kontrol Aktuator Virtual & Demo Gangguan (F6)",
+        "page": "852c84244007d34b",
+        "width": "6",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "852c84244007d34b",
+        "type": "ui-page",
+        "name": "PKS Monitoring & Kontrol",
+        "ui": "639694b54f092a6d",
+        "path": "/monitoring/pks2",
+        "icon": "factory",
+        "layout": "grid",
+        "theme": "ui-theme-pks",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui-theme-pks",
+        "type": "ui-theme",
+        "name": "PKS Industrial Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#1a73e8",
+            "bgPage": "#f4f6f8",
+            "groupBg": "#ffffff",
+            "groupOutline": "#dadce0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "10px",
+            "groupBorderRadius": "6px",
+            "widgetGap": "8px"
+        }
+    },
+    {
+        "id": "4705108e2a04ae08",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-kafkajs-no-crash": "1.0.0",
+            "node-red-contrib-influxdb": "0.7.0",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

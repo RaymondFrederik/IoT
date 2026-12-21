@@ -1,0 +1,23 @@
+CREATE DATABASE "pks_iot";
+
+-- RP 1 (DEFAULT): data mentah 1 detik disimpan 7 hari
+CREATE RETENTION POLICY "rp_raw_7d" ON "pks_iot" DURATION 7d REPLICATION 1 SHARD DURATION 1d DEFAULT;
+
+-- RP 2: hasil downsampling 1 menit disimpan 90 hari
+CREATE RETENTION POLICY "rp_downsample_90d" ON "pks_iot" DURATION 90d REPLICATION 1 SHARD DURATION 7d;
+
+-- RP 3: log event alert F5 dan audit aktuator F6 disimpan 30 hari
+CREATE RETENTION POLICY "rp_events_30d" ON "pks_iot" DURATION 30d REPLICATION 1 SHARD DURATION 7d;
+
+-- Continuous Query: agregasi mean/min/max/count per 1 menit (resample 2m untuk late data)
+CREATE CONTINUOUS QUERY "cq_telemetry_1m" ON "pks_iot"
+RESAMPLE EVERY 1m FOR 2m
+BEGIN
+  SELECT mean("value")  AS "mean_value",
+         min("value")   AS "min_value",
+         max("value")   AS "max_value",
+         count("value") AS "count_value"
+  INTO "pks_iot"."rp_downsample_90d"."telemetry_1m"
+  FROM "pks_iot"."rp_raw_7d"."telemetry"
+  GROUP BY time(1m), *
+END;
